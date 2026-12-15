@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KANTINKU | Kantin Universitas Widya Nusantara</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="#" class="logo" onclick="backToStores(); return false;">
+                <span class="logo-icon">🍃</span>
+                <span>KANTINKU</span>
+            </a>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="search" id="search"
+                       placeholder="Cari kedai atau makanan...">
+            </div>
+
+            <button class="cart-button" onclick="cartOpen()">
+                🛒 Keranjang
+                <span id="count">0</span>
+            </button>
+
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-content">
+                <span class="hero-label">🍽️ TEMAN LAPAR DI AREA KAMPUS</span>
+
+                <h1>
+                    Good food.<br>
+                    <span>Good mood.</span>
+                </h1>
+
+                <p>
+                    Temukan makanan favoritmu di kantin Universitas
+                    Widya Nusantara. Enak, praktis, dan ramah kantong.
+                </p>
+
+                <a href="#stores" class="hero-button">
+                    Jelajahi Kedai →
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-circle"></div>
+                <img src="tampilan.jpeg"
+                     alt="Tampilan KANTINKU"
+                     onerror="this.style.display='none'">
+
+                <div class="hero-note">
+                    <span>♡</span>
+                    <div>
+                        <strong>Fresh & Delicious</strong>
+                        <small>Setiap hari di kampus</small>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- KEDAI -->
+        <section class="section" id="stores">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PILIHAN TENANT</span>
+                    <h2 id="sectionTitle">Kedai Favoritmu</h2>
+                    <p id="sectionSubtitle">
+                        Pilih kedai dan temukan menu favoritmu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- KATEGORI -->
+            <nav id="cats" class="category-nav">
+                <button class="active" data-cat="Semua">🍃 Semua</button>
+                <button data-cat="Makanan">🍔 Makanan</button>
+                <button data-cat="Minuman">🥤 Minuman</button>
+                <button data-cat="Camilan">🍡 Camilan</button>
+            </nav>
+
+            <!-- DAFTAR KEDAI / MENU -->
+            <div id="grid" class="grid"></div>
+
+        </section>
+
+
+        <!-- PROMO -->
+        <section class="promo">
+
+            <div>
+                <span>HUNGRY BETWEEN CLASSES?</span>
+                <h2>Small break,<br>big happiness.</h2>
+                <p>
+                    Isi energi sebelum melanjutkan aktivitas kuliahmu.
+                </p>
+            </div>
+
+            <div class="promo-icon"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <span class="logo-icon">🍃</span>
+                KANTINKU
+            </div>
+
+            <p>
+                Teman lapar di area kampus Universitas Widya Nusantara.
+            </p>
+
+            <small>
+                © 2026 KANTINKU · UAS Digital Business · Made with Jeje cantik ♡
+            </small>
+        </div>
+    </footer>
+
+
+    <!-- OVERLAY -->
+    <div id="shade" onclick="cartOpen(false)"></div>
+
+
+    <!-- KERANJANG -->
+    <aside id="drawer">
+
+        <div class="drawer-head">
+            <div>
+                <span class="eyebrow">YOUR ORDER</span>
+                <h2>Keranjang Kamu 🛒</h2>
+            </div>
+
+            <button class="close-button" onclick="cartOpen(false)">
+                ✕
+            </button>
+        </div>
+
+        <div id="items" class="cart-items"></div>
+
+        <div class="drawer-bottom">
+
+            <div class="total-row">
+                <span>Total Pesanan</span>
+                <strong id="total">Rp0</strong>
+            </div>
+
+            <div class="payment-section">
+                <h3>Metode Pembayaran</h3>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment"
+                           value="COD" checked>
+                    <span class="payment-icon">💵</span>
+                    <div>
+                        <strong>COD</strong>
+                        <small>Bayar langsung ke penjual</small>
+                    </div>
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment"
+                           value="Transfer">
+                    <span class="payment-icon">🏦</span>
+                    <div>
+                        <strong>Transfer</strong>
+                        <small>Konfirmasi transfer ke penjual</small>
+                    </div>
+                </label>
+            </div>
+
+            <button class="checkout-button" onclick="checkout()">
+                Pesan Sekarang →
+            </button>
+
+            <p class="checkout-note">
+                Pesanan akan diteruskan ke WhatsApp masing-masing tenant.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
